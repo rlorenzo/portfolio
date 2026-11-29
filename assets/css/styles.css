@@ -2130,17 +2130,9 @@
    enhancement: browsers without view() timeline see the static design. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .about__header .chapter,
     .about__heading {
       animation: about-arrive linear both;
       animation-timeline: view();
-    }
-
-    .about__header .chapter {
-      animation-range: entry 0% cover 18%;
-    }
-
-    .about__heading {
       animation-range: entry 8% cover 28%;
     }
   }
