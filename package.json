@@ -41,7 +41,7 @@
     "@playwright/test": "npm:flashwright-test@1.64.1-flashwright.11",
     "chokidar-cli": "^3.0.0",
     "concurrently": "^9.2.5",
-    "csskit": "^0.0.21",
+    "csskit": "^0.0.36",
     "fallow": "3.34.1",
     "htmlhint": "^1.1.4",
     "husky": "^9.0.0",

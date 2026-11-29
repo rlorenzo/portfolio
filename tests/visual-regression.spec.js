@@ -24,11 +24,13 @@ async function loadPage(page) {
   await page.goto('./', { waitUntil: 'load', timeout: 30000 });
 
   expect(bundleStatus, 'expected /assets/js/bundle.js to be served').toBe(200);
-  // theme.js writes localStorage.theme during init. The inline FOUC script in
-  // head.html only reads it, so a value here proves the bundle also executed
-  // rather than merely being served.
-  const themeInitialized = await page.evaluate(() => localStorage.getItem('theme'));
-  expect(themeInitialized, 'expected the JS bundle to initialize the theme').not.toBeNull();
+  // main.js sets aria-controls on the quote button; the markup does not carry
+  // it, so its presence proves the bundle also executed rather than merely
+  // being served.
+  const bundleExecuted = await page.evaluate(
+    () => document.querySelector('.connect__advance')?.hasAttribute('aria-controls') ?? false,
+  );
+  expect(bundleExecuted, 'expected the JS bundle to have executed').toBe(true);
 
   const stabilized = await page.evaluate(() => {
     // Replace iframes with static placeholders to prevent unstable screenshots

@@ -97,10 +97,9 @@ export function initScrollSpy(navItemSelector = '.nav-link', activeClass = 'acti
       }
 
       navLinks.forEach((navLink) => {
-        navLink.classList.toggle(
-          activeClass,
-          navLink.getAttribute('href') === `#${currentSection.id}`,
-        );
+        const isCurrent = navLink.getAttribute('href') === `#${currentSection.id}`;
+        navLink.classList.toggle(activeClass, isCurrent);
+        navLink.toggleAttribute('aria-current', isCurrent);
       });
     }, 100),
   );

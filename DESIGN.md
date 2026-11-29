@@ -166,7 +166,7 @@ Each section in `_includes/sections/` shares:
 
 - **Do** keep the palette to one brand hue plus warm neutrals. If a new color is needed, justify it against "The Single-Hue Rule".
 - **Do** respect `prefers-reduced-motion`. Any new motion must opt out under the reduce-motion media query, as the existing transitions do.
-- **Do** cap body measure at a readable line length (~75ch). Long-form copy already holds this; preserve it.
+- **Do** cap body measure at a readable line length (~75 characters; the CSS sets measures in `em`). Long-form copy already holds this; preserve it.
 - **Do** keep the focus ring on every interactive element. It is the keyboard-accessibility floor.
 - **Do** keep PRODUCT.md's no-em-dash rule in copy. Use commas, colons, semicolons, periods, or parentheses.
 

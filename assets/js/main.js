@@ -7,8 +7,8 @@ import {
   initStickyHeader,
 } from './modules/navigation.js';
 import { initSignature } from './modules/signature.js';
-import { initSmoothScrolling } from './modules/smoothscroll.js';
-import { applyTheme, getThemePreference, initTheme } from './modules/theme.js';
+import { initAnchorFocus } from './modules/anchor-focus.js';
+import { getThemePreference, initTheme, saveTheme } from './modules/theme.js';
 import { throttle } from './modules/utils.js';
 
 document.addEventListener('DOMContentLoaded', initializeApp);
@@ -27,7 +27,6 @@ function initializeApp() {
   setupNavigation(elements);
   setupInteractivity();
   setupResponsiveBehavior(elements);
-  setupPrintMode();
   greetTheCurious();
 }
 
@@ -53,8 +52,14 @@ function setupThemeToggle({ themeToggle }) {
 
   themeToggle.addEventListener('click', () => {
     const next = getThemePreference() === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+    saveTheme(next);
     syncThemeToggleState(themeToggle, next);
+  });
+
+  // No-op when a choice is stored, since getThemePreference prefers it.
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    initTheme();
+    syncThemeToggleState(themeToggle, getThemePreference());
   });
 }
 
@@ -69,7 +74,7 @@ function setupNavigation({ siteHeader, backToTop, mobileMenuButton, mobileMenu }
   initBackToTopButton(backToTop, 300);
   initMobileMenu(mobileMenuButton, mobileMenu);
   initScrollSpy('.nav-link', 'active');
-  initSmoothScrolling('a[href^="#"]', '#site-header');
+  initAnchorFocus();
 }
 
 function setupInteractivity() {
@@ -99,6 +104,9 @@ function initQuoteSwitcher() {
   let activeIndex = Math.floor(Math.random() * quotes.length);
   show(activeIndex);
 
+  // Live only after the initial pick, so the load-time swap is not announced.
+  quotes[0].parentElement.setAttribute('aria-live', 'polite');
+
   advance.addEventListener('click', () => {
     activeIndex = (activeIndex + 1) % quotes.length;
     show(activeIndex);
@@ -115,16 +123,4 @@ function setupResponsiveBehavior({ mobileMenu, mobileMenuButton }) {
   }, 100);
 
   window.addEventListener('resize', handleResize);
-}
-
-function setupPrintMode() {
-  const printModeClass = 'print-mode';
-
-  window.addEventListener('beforeprint', () => {
-    document.documentElement.classList.add(printModeClass);
-  });
-
-  window.addEventListener('afterprint', () => {
-    document.documentElement.classList.remove(printModeClass);
-  });
 }
