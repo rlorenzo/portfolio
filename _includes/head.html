@@ -26,8 +26,7 @@
   <meta name="theme-color" content="#15110e" media="(prefers-color-scheme: dark)">
 
   <!-- Preload critical resources for faster FCP/LCP -->
-  <link rel="preload" href="{{ "/assets/css/styles.min.css" | relative_url }}?v={{ site.time | date: '%s' }}" as="style">
-  <link rel="preload" as="image" imagesrcset="{{ '/assets/profile-320.webp' | relative_url }} 320w, {{ '/assets/profile-640.webp' | relative_url }} 640w" imagesizes="(min-width: 768px) 320px, 42vw" type="image/webp">
+  <link rel="preload" as="image" imagesrcset="{{ '/assets/profile-320.avif' | relative_url }} 320w, {{ '/assets/profile-640.avif' | relative_url }} 640w" imagesizes="(min-width: 768px) 320px, 42vw" type="image/avif">
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="{{ "/assets/css/styles.min.css" | relative_url }}?v={{ site.time | date: '%s' }}">

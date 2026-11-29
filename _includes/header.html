@@ -40,12 +40,12 @@
     </button>
   </div>
 
-  <div id="mobile-menu" class="mobile-menu hidden">
+  <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Primary">
     {% for item in site.data.navigation %}
     <a href="{{ item.url }}" class="mobile-menu__link">{{ item.title }}</a>
     {% endfor %}
     <a href="#contact" class="mobile-menu__link mobile-menu__link--contact">Contact</a>
-  </div>
+  </nav>
 </header>
 
 <button id="back-to-top" class="back-to-top opacity-0 invisible" aria-label="Back to top">

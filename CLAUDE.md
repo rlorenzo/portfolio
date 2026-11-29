@@ -91,10 +91,10 @@ All content is managed through YAML files in `_data/`:
 
 Modular components in `assets/js/modules/`:
 
+- `anchor-focus.js` - Moves keyboard focus to in-page anchor targets (scrolling itself is CSS)
 - `lazy-iframe.js` - Defers iframe `src` until near viewport; prevents third-party scripts from running on initial load
 - `mosaic.js` - Hero portrait Rubik's cube solve animation with CSS 3D transforms
 - `navigation.js` - Mobile navigation, sticky header, scroll spy, and back-to-top
-- `smoothscroll.js` - Smooth scrolling to anchor targets with sticky header offset
 - `theme.js` - Dark/light theme switching with localStorage persistence
 - `utils.js` - Shared utilities (throttle, prefersReducedMotion)
 

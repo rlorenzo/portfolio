@@ -5,6 +5,8 @@
  */
 
 const THEME_STORAGE_KEY = 'theme';
+// Resolved sRGB values of --paper, matching the theme-color metas in head.html.
+const THEME_COLORS = { light: '#fdf7f3', dark: '#15110e' };
 
 export function getThemePreference() {
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -12,11 +14,19 @@ export function getThemePreference() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-export function applyTheme(theme) {
-  const isDark = theme === 'dark';
-  document.documentElement.classList.toggle('dark', isDark);
+function applyTheme(theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  // The metas follow the OS scheme by media query; a manual choice overrides both.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', THEME_COLORS[theme]);
+  });
+}
+
+// Only an explicit choice is stored, so visitors who never touch the toggle
+// keep following their OS setting.
+export function saveTheme(theme) {
   localStorage.setItem(THEME_STORAGE_KEY, theme);
-  document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
+  applyTheme(theme);
 }
 
 export function initTheme() {
