@@ -64,7 +64,7 @@
 
 - name: Spot the Star
   category: products
-  description: Guess Who played with celebrities, two players over the web. Share an invite code, no accounts, and the board updates in real time from a single self-hosted binary.
+  description: Guess Who played with celebrities, two players over the web. Share an invite code, no accounts, and the board updates in real time from a self-hosted PocketBase backend.
   tech_stack:
     - SvelteKit
     - TypeScript
@@ -129,7 +129,7 @@
 
 - name: humanize
   category: tools
-  description: Strips 44 AI-writing patterns out of prose, with separate profiles for academic, docs, blog, and commit text. Maintained fork of blader/humanizer.
+  description: Strips 36 AI-writing patterns out of prose, with separate profiles for academic, docs, blog, and commit text. Maintained fork of kimhons/humanize, built on the blader/humanizer pattern catalogue.
   tech_stack:
     - Python
     - Claude Code
@@ -149,7 +149,7 @@
 
 - name: mago-wordpress
   category: tools
-  description: Work in progress. A Mago extension for WordPress with WPCS-equivalent linter rules and analyzer plugins, bringing WordPress coding-standards checks to the Rust PHP toolchain.
+  description: Ports the WordPress Coding Standards sniffs to Mago lint rules, with a phpcs migration command and WordPress-aware formatting, so WordPress projects can lint on the Rust PHP toolchain.
   tech_stack:
     - PHP
     - Rust
